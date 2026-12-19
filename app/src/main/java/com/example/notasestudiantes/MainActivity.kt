@@ -122,17 +122,18 @@ fun AppNotasScreen() {
         // Convierte las notas de String a Double.
         // Si la conversión falla, devuelve null.
         // El operador ?: asigna 0.0 cuando el resultado es null.
-        val n1 = nota1.toDoubleOrNull() ?: 0.0
-        val n2 = nota2.toDoubleOrNull() ?: 0.0
-        val n3 = nota3.toDoubleOrNull() ?: 0.0
+        val n1 = nota1.toDoubleOrNull()
+        val n2 = nota2.toDoubleOrNull()
+        val n3 = nota3.toDoubleOrNull()
 
-        // Verifica si alguna de las notas es mayor que 5.
-        if (n1 > 5.0 || n2 > 5.0 || n3 > 5.0) {
-
-            // Asigna un mensaje de error, espexificsmente avisa si introducimos una nota mayor a 5.
-            mensajeError = "El rango de notas es de 1 - 5"
-
+        if (nombre.isBlank()) {
+            mensajeError = "Ingresa el nombre del estudiante"
+        } else if (n1 == null || n2 == null || n3 == null) {
+            mensajeError = "Ingresa las 3 notas con números válidos"
+        } else if (n1 !in 1.0..5.0 || n2 !in 1.0..5.0 || n3 !in 1.0..5.0) {
+            mensajeError = "El rango de notas es de 1 a 5"
         } else {
+            mensajeError = ""
 
             // Limpia cualquier mensaje de error anterior, ocurre si todo lo del IF se cumple.
             mensajeError = ""
@@ -159,6 +160,11 @@ fun AppNotasScreen() {
             nota2 = ""
             nota3 = ""
         }
+
+
+
+
+
     }
 
     // INTERFAZ GRÁFICA
